@@ -1,0 +1,1094 @@
+# 药品名标准化字典
+# 格式：standard 为标准名称，aliases 为别名列表
+
+medications:
+  # 抗生素类
+  - standard: "头孢呋辛"
+    aliases:
+      - "头孢呋辛钠"
+      - "头孢呋辛酯"
+      - "西力欣"
+      - "安可欣"
+
+  - standard: "头孢克洛"
+    aliases:
+      - "头孢克洛分散片"
+      - "希刻劳"
+      - "赐儿女"
+      - "新达罗"
+
+  - standard: "头孢曲松"
+    aliases:
+      - "头孢曲松钠"
+      - "罗氏芬"
+      - "菌必治"
+      - "凯塞欣"
+      - "安迪"
+
+  - standard: "头孢哌酮舒巴坦"
+    aliases:
+      - "头孢哌酮/舒巴坦"
+      - "舒普深"
+      - "海舒必"
+      - "舒巴坦"
+
+  - standard: "头孢吡肟"
+    aliases:
+      - "马斯平"
+      - "博帅"
+      - "卡洛欣"
+
+  - standard: "左氧氟沙星"
+    aliases:
+      - "左氧氟沙星片"
+      - "可乐必妥"
+      - "来立信"
+      - "乐郎"
+      - "奥维丽"
+
+  - standard: "莫西沙星"
+    aliases:
+      - "莫西沙星片"
+      - "拜复乐"
+      - "万星"
+
+  - standard: "阿莫西林克拉维酸钾"
+    aliases:
+      - "阿莫西林/克拉维酸"
+      - "奥格门汀"
+      - "安灭菌"
+      - "力百汀"
+
+  - standard: "阿奇霉素"
+    aliases:
+      - "阿奇霉素片"
+      - "希舒美"
+      - "赛金奇"
+      - "派芬"
+
+  - standard: "克拉霉素"
+    aliases:
+      - "克拉霉素片"
+      - "甲力"
+      - "卡碧士"
+      - "克拉红"
+
+  - standard: "甲硝唑"
+    aliases:
+      - "甲硝唑片"
+      - "灭滴灵"
+      - "耐瑞"
+
+  - standard: "替硝唑"
+    aliases:
+      - "替硝唑片"
+      - "希捷"
+      - "替你净"
+
+  # 心血管类
+  - standard: "阿司匹林"
+    aliases:
+      - "拜阿司匹灵"
+      - "乙酰水杨酸"
+      - "巴米尔"
+
+  - standard: "氯吡格雷"
+    aliases:
+      - "硫酸氯吡格雷"
+      - "波立维"
+      - "泰嘉"
+      - "恩存"
+
+  - standard: "阿托伐他汀"
+    aliases:
+      - "阿托伐他汀钙"
+      - "立普妥"
+      - "阿乐"
+      - "尤佳"
+      - "山乐汀"
+
+  - standard: "瑞舒伐他汀"
+    aliases:
+      - "瑞舒伐他汀钙"
+      - "可特"
+      - "托妥"
+      - "舒夫坦"
+
+  - standard: "美托洛尔"
+    aliases:
+      - "酒石酸美托洛尔"
+      - "倍他乐克"
+      - "富尔家"
+      - "素可"
+      - "托西"
+
+  - standard: "比索洛尔"
+    aliases:
+      - "富马酸比索洛尔"
+      - "康可"
+      - "博苏"
+      - "苏莨"
+
+  - standard: "缬沙坦"
+    aliases:
+      - "缬沙坦胶囊"
+      - "代文"
+      - "代尔特"
+      - "夏尔"
+
+  - standard: "厄贝沙坦"
+    aliases:
+      - "厄贝沙坦片"
+      - "安博维"
+      - "吉加"
+      - "格泽"
+
+  - standard: "氯沙坦"
+    aliases:
+      - "氯沙坦钾"
+      - "科素亚"
+      - "奥纽琪"
+      - "稳泰"
+
+  - standard: "贝那普利"
+    aliases:
+      - "盐酸贝那普利"
+      - "洛丁新"
+      - "洛琪"
+
+  - standard: "培哚普利"
+    aliases:
+      - "培哚普利叔丁胺"
+      - "雅施达"
+      - "百畅"
+
+  - standard: "福辛普利"
+    aliases:
+      - "福辛普利钠"
+      - "蒙诺"
+      - "开富特"
+
+  - standard: "硝苯地平"
+    aliases:
+      - "硝苯地平缓释片"
+      - "心痛定"
+      - "拜新同"
+      - "纳欣同"
+      - "伲福达"
+
+  - standard: "氨氯地平"
+    aliases:
+      - "苯磺酸氨氯地平"
+      - "络活喜"
+      - "压氏达"
+      - "安内真"
+      - "欣海宁"
+
+  - standard: "非洛地平"
+    aliases:
+      - "非洛地平缓释片"
+      - "波依定"
+      - "康宝得维"
+
+  - standard: "硝酸甘油"
+    aliases:
+      - "硝酸甘油片"
+      - "耐绞宁"
+      - "永保心灵"
+
+  - standard: "单硝酸异山梨酯"
+    aliases:
+      - "单硝酸异山梨酯片"
+      - "欣康"
+      - "平福"
+      - "莫诺"
+
+  - standard: "胺碘酮"
+    aliases:
+      - "盐酸胺碘酮"
+      - "可达龙"
+      - "乙胺碘呋酮"
+
+  - standard: "地高辛"
+    aliases:
+      - "地高辛片"
+      - "狄戈辛"
+      - "强心素"
+
+  - standard: "呋塞米"
+    aliases:
+      - "呋塞米片"
+      - "速尿"
+      - "速尿片"
+
+  - standard: "螺内酯"
+    aliases:
+      - "螺内酯片"
+      - "安体舒通"
+      - "使尔通"
+
+  - standard: "氢氯噻嗪"
+    aliases:
+      - "氢氯噻嗪片"
+      - "双氢克尿噻"
+      - "双克"
+
+  # 降糖药类
+  - standard: "二甲双胍"
+    aliases:
+      - "盐酸二甲双胍"
+      - "格华止"
+      - "美迪康"
+      - "迪化糖锭"
+      - "卜可"
+
+  - standard: "格列齐特"
+    aliases:
+      - "格列齐特缓释片"
+      - "达美康"
+      - "金爵"
+      - "秦苏"
+
+  - standard: "格列美脲"
+    aliases:
+      - "格列美脲片"
+      - "亚莫利"
+      - "迪北"
+      - "万苏平"
+
+  - standard: "格列吡嗪"
+    aliases:
+      - "格列吡嗪片"
+      - "美吡达"
+      - "瑞奇"
+      - "优哒灵"
+
+  - standard: "瑞格列奈"
+    aliases:
+      - "瑞格列奈片"
+      - "诺和龙"
+      - "孚来迪"
+
+  - standard: "那格列奈"
+    aliases:
+      - "那格列奈片"
+      - "唐力"
+      - "常幸"
+
+  - standard: "阿卡波糖"
+    aliases:
+      - "阿卡波糖片"
+      - "拜糖平"
+      - "卡博平"
+      - "贝唐"
+
+  - standard: "伏格列波糖"
+    aliases:
+      - "伏格列波糖片"
+      - "倍欣"
+
+  - standard: "西格列汀"
+    aliases:
+      - "磷酸西格列汀"
+      - "捷诺维"
+      - "澳适维"
+
+  - standard: "利格列汀"
+    aliases:
+      - "利格列汀片"
+      - "欧唐宁"
+      - "谊生泰"
+
+  - standard: "沙格列汀"
+    aliases:
+      - "沙格列汀片"
+      - "安立泽"
+      - "倍亿"
+
+  - standard: "胰岛素"
+    aliases:
+      - "生物合成人胰岛素"
+      - "诺和灵"
+      - "常规胰岛素"
+
+  - standard: "门冬胰岛素"
+    aliases:
+      - "门冬胰岛素注射液"
+      - "诺和锐"
+      - "锐秀霖"
+
+  - standard: "甘精胰岛素"
+    aliases:
+      - "甘精胰岛素注射液"
+      - "来得时"
+      - "长秀霖"
+
+  - standard: "地特胰岛素"
+    aliases:
+      - "地特胰岛素注射液"
+      - "诺和平"
+
+  - standard: "利拉鲁肽"
+    aliases:
+      - "利拉鲁肽注射液"
+      - "艾倍德"
+      - "诺和力"
+
+  - standard: "度拉糖肽"
+    aliases:
+      - "度拉糖肽注射液"
+      - "度易达"
+
+  - standard: "艾塞那肽"
+    aliases:
+      - "艾塞那肽注射液"
+      - "百泌达"
+      - "艾盈"
+
+  # 护胃药
+  - standard: "奥美拉唑"
+    aliases:
+      - "奥美拉唑肠溶胶囊"
+      - "洛赛克"
+      - "奥克"
+      - "金奥康"
+      - "彼司克"
+
+  - standard: "埃索美拉唑"
+    aliases:
+      - "埃索美拉唑镁肠溶片"
+      - "耐信"
+      - "莱米若"
+
+  - standard: "泮托拉唑"
+    aliases:
+      - "泮托拉唑钠肠溶胶囊"
+      - "泮立苏"
+      - "潘妥洛克"
+      - "健形"
+
+  - standard: "兰索拉唑"
+    aliases:
+      - "兰索拉唑肠溶胶囊"
+      - "兰悉多"
+
+  - standard: "雷贝拉唑"
+    aliases:
+      - "雷贝拉唑钠肠溶胶囊"
+      - "波利特"
+      - "瑞波特"
+      - "雨田青"
+
+  - standard: "多潘立酮"
+    aliases:
+      - "多潘立酮片"
+      - "吗丁啉"
+      - "哌双"
+      - "邦能"
+
+  - standard: "莫沙必利"
+    aliases:
+      - "枸橼酸莫沙必利片"
+      - "加瑞"
+      - "贝络纳"
+      - "新络纳"
+
+  - standard: "伊托必利"
+    aliases:
+      - "伊托必利片"
+      - "为苏"
+      - "金钥匙"
+
+  - standard: "铝碳酸镁"
+    aliases:
+      - "铝碳酸镁片"
+      - "达喜"
+      - "海地特"
+
+  - standard: "磷酸铝"
+    aliases:
+      - "磷酸铝凝胶"
+      - "洁维乐"
+
+  - standard: "复方谷氨酰胺"
+    aliases:
+      - "复方谷氨酰胺颗粒"
+      - "谷参"
+      - "新麦芽"
+
+  # 解热镇痛
+  - standard: "对乙酰氨基酚"
+    aliases:
+      - "对乙酰氨基酚片"
+      - "扑热息痛"
+      - "泰诺林"
+      - "必理通"
+      - "散利痛"
+
+  - standard: "布洛芬"
+    aliases:
+      - "布洛芬缓释胶囊"
+      - "芬必得"
+      - "缓士芬"
+      - "雅维"
+      - "托恩"
+
+  - standard: "双氯芬酸钠"
+    aliases:
+      - "双氯芬酸钠缓释片"
+      - "扶他林"
+      - "戴芬"
+      - "奥斯克"
+
+  - standard: "塞来昔布"
+    aliases:
+      - "塞来昔布胶囊"
+      - "西乐葆"
+
+  - standard: "洛索洛芬"
+    aliases:
+      - "洛索洛芬钠片"
+      - "乐松"
+
+  - standard: "曲马多"
+    aliases:
+      - "盐酸曲马多片"
+      - "奇曼丁"
+      - "舒敏"
+
+  - standard: "氨酚羟考酮"
+    aliases:
+      - "氨酚羟考酮片"
+      - "泰勒宁"
+
+  - standard: "吗啡"
+    aliases:
+      - "硫酸吗啡缓释片"
+      - "美施康定"
+
+  - standard: "羟考酮"
+    aliases:
+      - "盐酸羟考酮缓释片"
+      - "奥施康定"
+
+  - standard: "芬太尼"
+    aliases:
+      - "芬太尼透皮贴剂"
+      - "多瑞吉"
+
+  # 激素类
+  - standard: "泼尼松"
+    aliases:
+      - "醋酸泼尼松片"
+      - "强的松"
+
+  - standard: "甲泼尼龙"
+    aliases:
+      - "甲泼尼龙片"
+      - "美卓乐"
+      - "甲强龙"
+      - "舒尔"
+
+  - standard: "地塞米松"
+    aliases:
+      - "地塞米松片"
+      - "氟美松"
+      - "德沙美松"
+
+  - standard: "氢化可的松"
+    aliases:
+      - "氢化可的松片"
+      - "皮质醇"
+      - "氢可"
+
+  - standard: "左甲状腺素钠"
+    aliases:
+      - "左甲状腺素钠片"
+      - "优甲乐"
+      - "雷替斯"
+      - "加衡"
+
+  # 抗过敏
+  - standard: "氯雷他定"
+    aliases:
+      - "氯雷他定片"
+      - "开瑞坦"
+      - "息斯敏"
+      - "彼赛宁"
+
+  - standard: "西替利嗪"
+    aliases:
+      - "盐酸西替利嗪片"
+      - "仙特明"
+      - "比特力"
+      - "喜宁"
+
+  - standard: "左西替利嗪"
+    aliases:
+      - "左西替利嗪片"
+      - "迪皿"
+      - "优泽"
+
+  - standard: "地氯雷他定"
+    aliases:
+      - "地氯雷他定片"
+      - "恩理思"
+
+  - standard: "咪唑斯汀"
+    aliases:
+      - "咪唑斯汀缓释片"
+      - "皿治林"
+
+  # 神经系统
+  - standard: "甲钴胺"
+    aliases:
+      - "甲钴胺片"
+      - "弥可保"
+      - "禾惠"
+      - "乐陪"
+
+  - standard: "维生素B1"
+    aliases:
+      - "维生素B1片"
+      - "硫胺"
+
+  - standard: "维生素B6"
+    aliases:
+      - "维生素B6片"
+      - "吡哆醇"
+
+  - standard: "胞磷胆碱"
+    aliases:
+      - "胞磷胆碱钠片"
+      - "思考林"
+      - "亿丹"
+      - "欣络"
+
+  - standard: "尼麦角林"
+    aliases:
+      - "尼麦角林片"
+      - "思尔明"
+      - "富路通"
+
+  - standard: "氟哌噻吨美利曲辛"
+    aliases:
+      - "氟哌噻吨美利曲辛片"
+      - "黛力新"
+
+  - standard: "帕罗西汀"
+    aliases:
+      - "盐酸帕罗西汀片"
+      - "赛乐特"
+
+  - standard: "舍曲林"
+    aliases:
+      - "盐酸舍曲林片"
+      - "左洛复"
+      - "快五优"
+
+  - standard: "氟西汀"
+    aliases:
+      - "盐酸氟西汀胶囊"
+      - "百忧解"
+      - "开克"
+
+  - standard: "艾司西酞普兰"
+    aliases:
+      - "草酸艾司西酞普兰片"
+      - "来士普"
+      - "百洛特"
+
+  - standard: "文拉法辛"
+    aliases:
+      - "盐酸文拉法辛胶囊"
+      - "怡诺思"
+      - "博乐欣"
+
+  - standard: "度洛西汀"
+    aliases:
+      - "盐酸度洛西汀肠溶胶囊"
+      - "欣百达"
+      - "奥力宝"
+
+  - standard: "喹硫平"
+    aliases:
+      - "富马酸喹硫平片"
+      - "思瑞康"
+
+  - standard: "奥氮平"
+    aliases:
+      - "奥氮平片"
+      - "再普乐"
+      - "悉敏"
+
+  - standard: "利培酮"
+    aliases:
+      - "利培酮片"
+      - "维思通"
+
+  - standard: "氨磺必利"
+    aliases:
+      - "氨磺必利片"
+      - "帕克"
+      - "索里昂"
+
+  - standard: "阿立哌唑"
+    aliases:
+      - "阿立哌唑片"
+      - "博思清"
+      - "奥派"
+
+  - standard: "苯海拉明"
+    aliases:
+      - "苯海拉明片"
+      - "可他敏"
+
+  - standard: "异丙嗪"
+    aliases:
+      - "盐酸异丙嗪片"
+      - "非那根"
+
+  - standard: "倍他司汀"
+    aliases:
+      - "盐酸倍他司汀片"
+      - "敏使朗"
+      - "西其汀"
+
+  - standard: "氟桂利嗪"
+    aliases:
+      - "氟桂利嗪胶囊"
+      - "西比灵"
+
+  - standard: "尼莫地平"
+    aliases:
+      - "尼莫地平片"
+      - "尼膜同"
+      - "迈特兴"
+
+  # 抗凝/止血
+  - standard: "华法林"
+    aliases:
+      - "华法林钠片"
+      - "可密丁"
+
+  - standard: "低分子肝素钙"
+    aliases:
+      - "低分子量肝素钙注射液"
+      - "速碧林"
+      - "尤尼培"
+
+  - standard: "低分子肝素钠"
+    aliases:
+      - "低分子量肝素钠注射液"
+      - "克赛"
+      - "赛倍畅"
+
+  - standard: "利伐沙班"
+    aliases:
+      - "利伐沙班片"
+      - "拜瑞妥"
+
+  - standard: "达比加群酯"
+    aliases:
+      - "达比加群酯胶囊"
+      - "泰毕全"
+
+  - standard: "阿哌沙班"
+    aliases:
+      - "阿哌沙班片"
+      - "艾乐妥"
+
+  - standard: "替格瑞洛"
+    aliases:
+      - "替格瑞洛片"
+      - "倍林达"
+      - "替卡瑞"
+
+  - standard: "蚯激酶"
+    aliases:
+      - "蚯激酶肠溶胶囊"
+      - "百奥"
+
+  - standard: "蛇毒血凝酶"
+    aliases:
+      - "注射用蛇毒血凝酶"
+      - "立止血"
+      - "巴曲亭"
+
+  - standard: "酚磺乙胺"
+    aliases:
+      - "酚磺乙胺注射液"
+      - "止血敏"
+
+  - standard: "氨甲环酸"
+    aliases:
+      - "氨甲环酸片"
+      - "妥塞敏"
+
+  # 利尿/脱水
+  - standard: "布美他尼"
+    aliases:
+      - "布美他尼片"
+      - "丁尿胺"
+      - "畅泽"
+
+  - standard: "托拉塞米"
+    aliases:
+      - "托拉塞米片"
+      - "特苏敏"
+      - "丽芝"
+
+  - standard: "氨苯蝶啶"
+    aliases:
+      - "氨苯蝶啶片"
+      - "三氨蝶啶"
+
+  - standard: "甘露醇"
+    aliases:
+      - "甘露醇注射液"
+
+  - standard: "甘油果糖"
+    aliases:
+      - "甘油果糖注射液"
+      - "布瑞得"
+
+  # 护肝/解毒
+  - standard: "甘草酸二铵"
+    aliases:
+      - "甘草酸二铵胶囊"
+      - "天晴甘平"
+      - "苷苏"
+
+  - standard: "多烯磷脂酰胆碱"
+    aliases:
+      - "多烯磷脂酰胆碱胶囊"
+      - "易善复"
+
+  - standard: "还原型谷胱甘肽"
+    aliases:
+      - "还原型谷胱甘肽片"
+      - "古拉定"
+      - "阿拓莫兰"
+
+  - standard: "水飞蓟素"
+    aliases:
+      - "水飞蓟素胶囊"
+      - "利加隆"
+
+  - standard: "双环醇"
+    aliases:
+      - "双环醇片"
+      - "百赛诺"
+
+  - standard: "恩替卡韦"
+    aliases:
+      - "恩替卡韦分散片"
+      - "润众"
+      - "和恩"
+      - "艾清"
+
+  - standard: "替比夫定"
+    aliases:
+      - "替比夫定片"
+      - "素比伏"
+      - "时力"
+
+  - standard: "替诺福韦"
+    aliases:
+      - "富马酸替诺福韦二吡呋酯片"
+      - "韦瑞德"
+
+  # 营养/补液
+  - standard: "氯化钠注射液"
+    aliases:
+      - "0.9%氯化钠"
+      - "生理盐水"
+      - "NS"
+
+  - standard: "葡萄糖注射液"
+    aliases:
+      - "5%葡萄糖"
+      - "GS"
+      - "10%葡萄糖"
+
+  - standard: "葡萄糖氯化钠注射液"
+    aliases:
+      - "GNS"
+      - "糖盐水"
+
+  - standard: "乳酸钠林格注射液"
+    aliases:
+      - "林格液"
+      - "哈特曼"
+
+  - standard: "羟乙基淀粉130/0.4"
+    aliases:
+      - "万汶"
+      - "706代血浆"
+
+  - standard: "人血白蛋白"
+    aliases:
+      - "白蛋白"
+      - "人血白蛋白注射液"
+
+  - standard: "静脉注射用人免疫球蛋白"
+    aliases:
+      - "静注人免疫球蛋白"
+      - "丙球"
+      - "IVIG"
+
+  - standard: "复方氨基酸18AA"
+    aliases:
+      - "凡命"
+
+  - standard: "中/长链脂肪乳"
+    aliases:
+      - "中长链脂肪乳注射液"
+      - "力基"
+
+  # 免疫增强
+  - standard: "胸腺肽"
+    aliases:
+      - "胸腺肽注射液"
+      - "胸腺素"
+      - "日达仙"
+
+  - standard: "干扰素"
+    aliases:
+      - "干扰素α1b"
+      - "安福隆"
+      - "赛诺金"
+
+  # 抗肿瘤辅助
+  - standard: "昂丹司琼"
+    aliases:
+      - "盐酸昂丹司琼片"
+      - "枢复宁"
+      - "恩诺平"
+
+  - standard: "格拉司琼"
+    aliases:
+      - "盐酸格拉司琼片"
+      - "凯特瑞"
+
+  - standard: "托烷司琼"
+    aliases:
+      - "盐酸托烷司琼胶囊"
+      - "欣贝"
+
+  - standard: "甲氧氯普胺"
+    aliases:
+      - "甲氧氯普胺片"
+      - "胃复安"
+      - "灭吐灵"
+
+  - standard: "重组人粒细胞刺激因子"
+    aliases:
+      - "重组人粒细胞刺激因子注射液"
+      - "惠血康"
+      - "立生素"
+      - "吉粒芬"
+
+  - standard: "重组人血小板生成素"
+    aliases:
+      - "重组人血小板生成素注射液"
+      - "特比澳"
+
+  # 维生素/矿物质
+  - standard: "维生素C"
+    aliases:
+      - "维生素C片"
+      - "抗坏血酸"
+
+  - standard: "复合维生素B"
+    aliases:
+      - "复合维生素B片"
+
+  - standard: "维生素AD"
+    aliases:
+      - "维生素AD滴剂"
+      - "鱼肝油"
+
+  - standard: "钙尔奇"
+    aliases:
+      - "碳酸钙D3片"
+      - "钙尔奇D"
+
+  - standard: "骨化三醇"
+    aliases:
+      - "骨化三醇胶丸"
+      - "罗盖全"
+      - "盖三淳"
+
+  - standard: "阿法骨化醇"
+    aliases:
+      - "阿法骨化醇软胶囊"
+      - "阿法迪三"
+      - "盖诺真"
+
+  # 中药注射剂
+  - standard: "丹参酮IIA磺酸钠"
+    aliases:
+      - "丹参酮IIA磺酸钠注射液"
+      - "丹参酮"
+
+  - standard: "血栓通"
+    aliases:
+      - "血栓通注射液"
+
+  - standard: "血塞通"
+    aliases:
+      - "血塞通注射液"
+
+  - standard: "丹参"
+    aliases:
+      - "丹参注射液"
+      - "香丹注射液"
+
+  - standard: "生脉"
+    aliases:
+      - "生脉注射液"
+
+  - standard: "参麦"
+    aliases:
+      - "参麦注射液"
+
+  - standard: "黄芪"
+    aliases:
+      - "黄芪注射液"
+
+  - standard: "红花"
+    aliases:
+      - "红花注射液"
+      - "红花黄色素"
+
+  - standard: "灯盏花素"
+    aliases:
+      - "灯盏花素注射液"
+      - "灯盏细辛"
+
+  - standard: "疏血通"
+    aliases:
+      - "疏血通注射液"
+
+  - standard: "苦碟子"
+    aliases:
+      - "苦碟子注射液"
+      - "碟脉灵"
+
+  - standard: "醒脑静"
+    aliases:
+      - "醒脑静注射液"
+
+  - standard: "痰热清"
+    aliases:
+      - "痰热清注射液"
+
+  - standard: "热毒宁"
+    aliases:
+      - "热毒宁注射液"
+
+  - standard: "喜炎平"
+    aliases:
+      - "喜炎平注射液"
+
+  - standard: "炎琥宁"
+    aliases:
+      - "炎琥宁注射液"
+
+  - standard: "穿琥宁"
+    aliases:
+      - "穿琥宁注射液"
+
+  - standard: "清开灵"
+    aliases:
+      - "清开灵注射液"
+      - "清开灵软胶囊"
+
+  - standard: "双黄连"
+    aliases:
+      - "双黄连注射液"
+      - "双黄连口服液"
+
+  - standard: "鱼腥草"
+    aliases:
+      - "鱼腥草注射液"
+
+  # 外用药
+  - standard: "莫匹罗星"
+    aliases:
+      - "莫匹罗星软膏"
+      - "百多邦"
+
+  - standard: "夫西地酸"
+    aliases:
+      - "夫西地酸乳膏"
+      - "奥络"
+
+  - standard: "复方倍氯米松"
+    aliases:
+      - "复方倍氯米松乳膏"
+      - "无极膏"
+
+  - standard: "曲安奈德"
+    aliases:
+      - "曲安奈德益康唑乳膏"
+      - "派瑞松"
+
+  - standard: "丁酸氢化可的松"
+    aliases:
+      - "丁酸氢化可的松乳膏"
+      - "尤卓尔"
+
+  - standard: "糠酸莫米松"
+    aliases:
+      - "糠酸莫米松乳膏"
+      - "艾洛松"
+      - "芙美松"
+
+  - standard: "卤米松"
+    aliases:
+      - "卤米松乳膏"
+      - "澳能"
+      - "新适确得"
+
+  - standard: "维A酸"
+    aliases:
+      - "维A酸乳膏"
+      - "迪维"
+      - "艾洛莎"
+
+  - standard: "阿达帕林"
+    aliases:
+      - "阿达帕林凝胶"
+      - "达芙文"
+
+  - standard: "过氧化苯甲酰"
+    aliases:
+      - "过氧化苯甲酰凝胶"
+      - "班赛"
+
+  - standard: "红霉素"
+    aliases:
+      - "红霉素软膏"
+      - "红霉素眼膏"
+
+  - standard: "阿昔洛韦"
+    aliases:
+      - "阿昔洛韦乳膏"
+      - "无环鸟苷"
+
+  - standard: "喷昔洛韦"
+    aliases:
+      - "喷昔洛韦乳膏"
+      - "芳瑞"
+
+  - standard: "重组牛碱性成纤维细胞生长因子"
+    aliases:
+      - "重组牛碱性成纤维细胞生长因子凝胶"
+      - "贝复新"
+
+  - standard: "湿润烧伤膏"
+    aliases:
+      - "湿润烧伤膏"
+      - "美宝"

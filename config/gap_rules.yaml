@@ -1,0 +1,63 @@
+# 缺口检测规则配置
+# 护理交班语义对齐异常检测系统
+
+# 检测开关（true/false）
+enable_time_chain: true
+enable_semantic_chain: true
+enable_quantity_chain: true
+enable_transfer_gap: false
+
+# 时间链断裂检测配置
+time_gap_threshold_minutes: 120  # 超过2小时无记录认为有时间空缺
+
+# 缺口类型权重（用于严重级别调整）
+# 权重 >= 2.0 时，将 WARNING 升级为 CRITICAL
+severity_weights:
+  time_chain_break: 1.0
+  semantic_chain_break: 1.5
+  quantity_anomaly: 2.0
+  transfer_gap: 1.8
+
+# 高危药品列表（用于提高相关缺口严重级别）
+high_risk_medications:
+  - 胰岛素
+  - 硝苯地平
+  - 多巴胺
+  - 去甲肾上腺素
+  - 肾上腺素
+  - 胺碘酮
+  - 西地兰
+  - 吗啡
+  - 杜冷丁
+  - 肝素
+  - 抗凝药
+  - 溶栓药
+  - 降糖药
+
+# 数量链异常检测阈值
+quantity_thresholds:
+  blood_glucose:
+    high: 11.1  # mmol/L
+    low: 3.9    # mmol/L
+    significant_change: 2.0  # mmol/L
+    no_effect_window_hours: 4
+  blood_pressure:
+    systolic_high: 140  # mmHg
+    diastolic_high: 90  # mmHg
+    systolic_low: 90    # mmHg
+    diastolic_low: 60   # mmHg
+    significant_change: 10  # mmHg
+    no_effect_window_hours: 6
+  urine_output:
+    oliguria_threshold: 400  # ml/day
+    significant_change_percent: 20
+    no_effect_window_hours: 8
+  body_temperature:
+    fever_threshold: 37.5  # ℃
+    significant_change: 0.5  # ℃
+    no_effect_window_hours: 4
+
+# 语义链断裂检测配置
+semantic_chain:
+  include_order_no_nursing: true  # 是否检测"医嘱有但护理未记录"的情况
+  high_risk_weight: 2.0  # 高危药品语义断裂的权重

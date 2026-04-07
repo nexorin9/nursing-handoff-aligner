@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>护理交班语义对齐异常检测报告</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        :root {
+            --critical-color: #e74c3c;
+            --warning-color: #f39c12;
+            --info-color: #3498db;
+            --success-color: #27ae60;
+            --ward-1: #3498db;
+            --ward-2: #27ae60;
+            --ward-3: #e67e22;
+            --ward-4: #9b59b6;
+            --ward-5: #e74c3c;
+        }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Microsoft YaHei", sans-serif; line-height: 1.6; color: #333; background: #f5f5f5; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        h1 { color: #2c3e50; margin-bottom: 20px; font-size: 24px; }
+        h2 { color: #34495e; margin: 20px 0 10px; font-size: 18px; border-bottom: 2px solid #3498db; padding-bottom: 5px; }
+        .summary { background: white; border-radius: 8px; padding: 20px; margin-bottom: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-top: 15px; }
+        .stat-card { background: #f8f9fa; padding: 12px 8px; border-radius: 6px; text-align: center; border-left: 3px solid transparent; }
+        .stat-card.critical { border-left-color: var(--critical-color); }
+        .stat-card.warning { border-left-color: var(--warning-color); }
+        .stat-card.info { border-left-color: var(--info-color); }
+        .stat-value { font-size: 26px; font-weight: bold; color: #2c3e50; }
+        .stat-label { color: #7f8c8d; font-size: 13px; margin-top: 4px; }
+        .stat-card.critical .stat-value { color: var(--critical-color); }
+        .stat-card.warning .stat-value { color: var(--warning-color); }
+        .stat-card.info .stat-value { color: var(--info-color); }
+
+        /* 病区分布柱状图 */
+        .ward-chart { margin-top: 15px; }
+        .ward-bar-row { display: flex; align-items: center; margin-bottom: 8px; font-size: 14px; }
+        .ward-color-block { width: 14px; height: 14px; border-radius: 3px; margin-right: 8px; flex-shrink: 0; }
+        .ward-bar-label { display: flex; align-items: center; width: 120px; color: #555; text-align: right; padding-right: 10px; font-size: 13px; flex-shrink: 0; }
+        .ward-bar-track { flex: 1; background: #eee; border-radius: 4px; height: 20px; overflow: hidden; margin: 0 8px; }
+        .ward-bar-fill { height: 100%; border-radius: 4px; transition: width 0.3s; min-width: 4px; }
+        .ward-bar-value { width: 40px; color: #888; font-size: 12px; flex-shrink: 0; }
+
+        .filter-bar { background: white; border-radius: 8px; padding: 12px 15px; margin-bottom: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+        .filter-bar select, .filter-bar input { padding: 7px 10px; border: 1px solid #ddd; border-radius: 4px; font-size: 13px; }
+        .filter-bar select { min-width: 130px; }
+        .filter-label { font-size: 13px; color: #666; font-weight: 500; }
+        .gap-list { background: white; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .gap-item { padding: 14px 18px; border-bottom: 1px solid #eee; border-left: 5px solid transparent; transition: background 0.15s; position: relative; }
+        .gap-item:last-child { border-bottom: none; }
+        .gap-item:hover { background: #f8f9fa; }
+        .gap-item.ward-card { border-radius: 4px; margin: 8px; border-left-width: 5px; }
+        .gap-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; flex-wrap: wrap; gap: 6px; }
+        .gap-title { font-weight: 600; color: #2c3e50; font-size: 14px; }
+        .gap-badges { display: flex; gap: 6px; flex-wrap: wrap; }
+        .badge { padding: 2px 9px; border-radius: 12px; font-size: 11px; font-weight: 600; letter-spacing: 0.3px; white-space: nowrap; }
+        .badge-critical { background: #fdeaea; color: #c0392b; border: 1px solid #fadbd8; }
+        .badge-warning { background: #fef5e7; color: #d68910; border: 1px solid #fdebd0; }
+        .badge-info { background: #ebf5fb; color: #2471a3; border: 1px solid #d4e6f1; }
+        .badge-time { background: #f5f5f5; color: #7f8c8d; border: 1px solid #e0e0e0; }
+        .badge-semantic { background: #e8f8f5; color: #1e8449; border: 1px solid #d5f5e3; }
+        .badge-quantity { background: #fdf2e9; color: #ba4a00; border: 1px solid #fADAB8; }
+        .badge-transfer { background: #f4ecf7; color: #6c3483; border: 1px solid #e8daef; }
+        .gap-desc { color: #555; font-size: 13px; margin: 5px 0; line-height: 1.5; }
+        .gap-meta { color: #999; font-size: 11px; display: flex; gap: 12px; flex-wrap: wrap; }
+        .gap-meta span { display: flex; align-items: center; gap: 3px; }
+        .no-data { text-align: center; padding: 40px; color: #999; }
+        .timestamp { color: #999; font-size: 11px; text-align: right; margin-top: 20px; }
+
+        /* 响应式布局 */
+        @media (max-width: 768px) {
+            .container { padding: 12px; }
+            h1 { font-size: 20px; }
+            h2 { font-size: 16px; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+            .stat-card { padding: 10px 6px; }
+            .stat-value { font-size: 22px; }
+            .filter-bar { padding: 10px; }
+            .filter-bar select { min-width: 110px; font-size: 12px; }
+            .gap-item { padding: 12px 14px; }
+            .gap-title { font-size: 13px; }
+            .ward-bar-label { width: 90px; font-size: 12px; }
+            .ward-color-block { width: 12px; height: 12px; }
+        }
+        @media (max-width: 480px) {
+            .container { padding: 8px; }
+            h1 { font-size: 18px; margin-bottom: 12px; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 6px; }
+            .stat-card { padding: 8px 4px; }
+            .stat-value { font-size: 20px; }
+            .stat-label { font-size: 11px; }
+            .filter-bar select { min-width: 100px; }
+            .ward-bar-label { width: 75px; font-size: 11px; }
+            .ward-bar-value { width: 30px; font-size: 11px; }
+            .gap-badges { gap: 4px; }
+            .badge { font-size: 10px; padding: 2px 7px; }
+        }
+
+        /* 时间线可视化 */
+        .timeline-section { background: white; border-radius: 8px; padding: 20px; margin-bottom: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); overflow: hidden; }
+        .timeline-controls { margin-bottom: 15px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+        .timeline-controls label { font-size: 14px; color: #555; }
+        .timeline-wrapper { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+        .timeline-svg { display: block; min-width: 100%; }
+        .timeline-row { font-size: 12px; }
+        .timeline-row-label { font-size: 12px; fill: #555; dominant-baseline: middle; }
+        .timeline-grid-line { stroke: #eee; stroke-width: 1; }
+        .timeline-axis-label { font-size: 10px; fill: #aaa; }
+        .timeline-marker { cursor: pointer; }
+        .timeline-marker:hover { opacity: 0.8; }
+
+        @media (max-width: 768px) {
+            .timeline-section { padding: 12px; }
+            .timeline-controls label { font-size: 12px; }
+        }
+
+        /* 打印友好 */
+        @media print {
+            @page { size: A4; margin: 15mm 12mm; }
+            html, body { width: 210mm; }
+            body { background: white; font-size: 11pt; line-height: 1.4; color: #000; }
+            .container { max-width: 100%; padding: 0; margin: 0; }
+            h1 { font-size: 18pt; color: #000; margin-bottom: 12px; }
+            h2 { font-size: 13pt; color: #000; border-bottom: 1px solid #999; margin: 12px 0 8px; padding-bottom: 3px; }
+            /* 隐藏交互控件 */
+            .filter-bar, .timeline-controls, .timeline-section,
+            .gap-badges, .badge-time { display: none !important; }
+            /* 区块样式 */
+            .summary, .gap-list { box-shadow: none; border: 1px solid #ccc; border-radius: 4px; page-break-inside: avoid; margin-bottom: 12px; background: #fff; }
+            .gap-item { break-inside: avoid; border-left: 3px solid #999; padding: 8px 12px; border-bottom: 1px solid #eee; }
+            .gap-item:last-child { border-bottom: none; }
+            .gap-header { margin-bottom: 4px; }
+            .gap-title { font-size: 11pt; }
+            .gap-desc { font-size: 10pt; color: #333; }
+            .gap-meta { color: #666; font-size: 9pt; }
+            .stat-card { border: 1px solid #ddd; border-radius: 3px; page-break-inside: avoid; }
+            .stat-value { font-size: 18pt; }
+            .stat-label { font-size: 9pt; }
+            /* 柱状图打印 */
+            .ward-chart { page-break-inside: avoid; }
+            .ward-bar-row { margin-bottom: 5px; font-size: 10pt; }
+            .timestamp { color: #666; font-size: 9pt; margin-top: 10px; }
+            /* 确保每页有足够的行 */
+            .gap-list { orphans: 3; widows: 3; }
+            .summary { orphans: 2; widows: 2; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>护理交班语义对齐异常检测报告</h1>
+
+        <div class="summary">
+            <h2>检测摘要</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value" id="total-gaps">-</div>
+                    <div class="stat-label">总缺口数</div>
+                </div>
+                <div class="stat-card critical">
+                    <div class="stat-value" id="critical-count">-</div>
+                    <div class="stat-label">危急</div>
+                </div>
+                <div class="stat-card warning">
+                    <div class="stat-value" id="warning-count">-</div>
+                    <div class="stat-label">警告</div>
+                </div>
+                <div class="stat-card info">
+                    <div class="stat-value" id="info-count">-</div>
+                    <div class="stat-label">提示</div>
+                </div>
+            </div>
+            <div class="ward-chart" id="ward-chart"></div>
+        </div>
+
+        <div class="filter-bar">
+            <select id="filter-ward">
+                <option value="">全部病区</option>
+            </select>
+            <select id="filter-severity">
+                <option value="">全部级别</option>
+                <option value="CRITICAL">危急</option>
+                <option value="WARNING">警告</option>
+                <option value="INFO">提示</option>
+            </select>
+            <select id="filter-type">
+                <option value="">全部类型</option>
+                <option value="time_chain_break">时间链断裂</option>
+                <option value="semantic_chain_break">语义链断裂</option>
+                <option value="quantity_anomaly">数量链异常</option>
+                <option value="transfer_gap">转科衔接缺口</option>
+            </select>
+        </div>
+
+        <div class="gap-list" id="gap-list">
+            <div class="no-data">暂无数据</div>
+        </div>
+
+        <div class="timeline-section" id="timeline-section" style="display:none;">
+            <h2>缺口时间线</h2>
+            <div class="timeline-controls">
+                <label>患者筛选：</label>
+                <select id="timeline-patient">
+                    <option value="">全部患者</option>
+                </select>
+            </div>
+            <div class="timeline-wrapper">
+                <svg id="timeline-svg" class="timeline-svg"></svg>
+            </div>
+        </div>
+
+        <div class="timestamp" id="timestamp"></div>
+    </div>
+
+    <script>
+        const DATA = {{data_json}};
+
+        // 病区颜色映射
+        const WARD_COLORS = {
+            '心内科': '#3498db',
+            '呼吸科': '#27ae60',
+            '消化科': '#e67e22',
+            '神经内科': '#9b59b6',
+            'ICU': '#e74c3c',
+            '肾内科': '#1abc9c',
+            '内分泌科': '#f39c12',
+            '血液科': '#c0392b',
+            '肿瘤科': '#8e44ad',
+            '普外科': '#d35400',
+            '骨科': '#2ecc71',
+            '泌尿科': '#3498db',
+            '妇科': '#e91e63',
+            '产科': '#ff5722',
+            '儿科': '#00bcd4',
+            '急诊科': '#f44336',
+            '康复科': '#4caf50',
+            '老年科': '#607d8b',
+            '传染科': '#ff9800',
+            '皮肤科': '#9c27b0'
+        };
+        const WARD_COLOR_PALETTE = [
+            '#3498db','#27ae60','#e67e22','#9b59b6','#e74c3c',
+            '#1abc9c','#f39c12','#c0392b','#8e44ad','#d35400',
+            '#2ecc71','#00bcd4','#e91e63','#ff5722','#607d8b',
+            '#ff9800','#9c27b0','#4caf50','#f44336','#795548'
+        ];
+
+        function getWardColor(wardId) {
+            if (WARD_COLORS[wardId]) return WARD_COLORS[wardId];
+            // 动态分配颜色
+            let hash = 0;
+            for (let i = 0; i < wardId.length; i++) {
+                hash = wardId.charCodeAt(i) + ((hash << 5) - hash);
+            }
+            return WARD_COLOR_PALETTE[Math.abs(hash) % WARD_COLOR_PALETTE.length];
+        }
+
+        function init() {
+            document.getElementById('total-gaps').textContent = DATA.metadata.total_gaps || 0;
+            const summary = DATA.summary || {};
+            const bySeverity = summary.by_severity || {};
+            document.getElementById('critical-count').textContent = bySeverity.CRITICAL || 0;
+            document.getElementById('warning-count').textContent = bySeverity.WARNING || 0;
+            document.getElementById('info-count').textContent = bySeverity.INFO || 0;
+
+            // 渲染病区分布柱状图
+            renderWardChart(summary.by_ward || {});
+
+            // 填充病区筛选下拉框
+            const wardSelect = document.getElementById('filter-ward');
+            const wards = Object.keys(summary.by_ward || {});
+            wards.forEach(ward => {
+                const opt = document.createElement('option');
+                opt.value = ward;
+                opt.textContent = ward + ' (' + summary.by_ward[ward] + ')';
+                wardSelect.appendChild(opt);
+            });
+
+            // 填充时间线患者下拉框
+            const patientSelect = document.getElementById('timeline-patient');
+            const patients = [...new Set((DATA.gaps || []).map(g => g.patient_id))];
+            patients.forEach(pid => {
+                const opt = document.createElement('option');
+                opt.value = pid;
+                opt.textContent = pid;
+                patientSelect.appendChild(opt);
+            });
+
+            // 填充时间戳
+            document.getElementById('timestamp').textContent = '生成时间: ' + (DATA.metadata.analyzed_at || new Date().toISOString());
+
+            // 渲染缺口列表
+            renderGaps(DATA.gaps || []);
+
+            // 渲染时间线
+            if ((DATA.gaps || []).length > 0) {
+                document.getElementById('timeline-section').style.display = 'block';
+                renderTimeline(DATA.gaps || []);
+            }
+
+            // 绑定筛选事件
+            wardSelect.addEventListener('change', applyFilters);
+            document.getElementById('filter-severity').addEventListener('change', applyFilters);
+            document.getElementById('filter-type').addEventListener('change', applyFilters);
+            patientSelect.addEventListener('change', function() {
+                renderTimeline(DATA.gaps || [], this.value);
+            });
+        }
+
+        function renderWardChart(byWard) {
+            const container = document.getElementById('ward-chart');
+            if (!byWard || Object.keys(byWard).length === 0) return;
+
+            const total = Object.values(byWard).reduce((a, b) => a + b, 0);
+            const sorted = Object.entries(byWard).sort((a, b) => b[1] - a[1]);
+
+            let html = '';
+            sorted.forEach(([ward, count]) => {
+                const pct = total > 0 ? (count / total * 100).toFixed(1) : 0;
+                const color = getWardColor(ward);
+                html += `
+                    <div class="ward-bar-row">
+                        <span class="ward-bar-label"><span class="ward-color-block" style="background:${color};display:inline-block;"></span>${ward}</span>
+                        <div class="ward-bar-track">
+                            <div class="ward-bar-fill" style="width:${pct}%;background:${color};"></div>
+                        </div>
+                        <span class="ward-bar-value">${count}</span>
+                    </div>`;
+            });
+            container.innerHTML = html;
+        }
+
+        function applyFilters() {
+            const ward = document.getElementById('filter-ward').value;
+            const severity = document.getElementById('filter-severity').value;
+            const type = document.getElementById('filter-type').value;
+
+            let filtered = DATA.gaps || [];
+            if (ward) filtered = filtered.filter(g => g.ward_id === ward);
+            if (severity) filtered = filtered.filter(g => g.severity === severity);
+            if (type) filtered = filtered.filter(g => g.gap_type === type);
+
+            renderGaps(filtered);
+        }
+
+        function renderGaps(gaps) {
+            const container = document.getElementById('gap-list');
+            if (gaps.length === 0) {
+                container.innerHTML = '<div class="no-data">暂无数据</div>';
+                return;
+            }
+
+            container.innerHTML = gaps.map(gap => {
+                const severityClass = 'badge-' + gap.severity.toLowerCase();
+                const wardColor = getWardColor(gap.ward_id);
+                const typeClass = 'badge-' + gap.gap_type.replace('_', '-').split('-')[0];
+                const typeLabel = gap.gap_type_display || gap.gap_type;
+                const severityLabel = gap.severity_display || gap.severity;
+
+                return `
+                    <div class="gap-item" style="border-left-color:${wardColor};">
+                        <div class="gap-header">
+                            <span class="gap-title">${gap.patient_id} - ${gap.ward_id}</span>
+                            <div class="gap-badges">
+                                <span class="badge ${severityClass}">${severityLabel}</span>
+                                <span class="badge ${typeClass}">${typeLabel}</span>
+                            </div>
+                        </div>
+                        <div class="gap-desc">${gap.description}</div>
+                        <div class="gap-meta">
+                            <span>记录时间: ${gap.record_time ? gap.record_time.replace('T',' ').substring(0,19) : '-'}</span>
+                            <span>缺口ID: ${gap.gap_id}</span>
+                            ${gap.suggestion ? '<span>建议: ' + gap.suggestion + '</span>' : ''}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderTimeline(gaps, filterPatient) {
+            const svg = document.getElementById('timeline-svg');
+            if (!gaps || gaps.length === 0) { svg.innerHTML = ''; return; }
+
+            let filtered = gaps;
+            if (filterPatient) {
+                filtered = gaps.filter(g => g.patient_id === filterPatient);
+            }
+            if (filtered.length === 0) { svg.innerHTML = ''; return; }
+
+            // 按患者分组
+            const byPatient = {};
+            filtered.forEach(gap => {
+                if (!byPatient[gap.patient_id]) byPatient[gap.patient_id] = [];
+                byPatient[gap.patient_id].push(gap);
+            });
+
+            const patients = Object.keys(byPatient).sort();
+            const ROW_H = 32;
+            const LABEL_W = 130;
+            const ROW_PAD = 6;
+            const HEADER_H = 30;
+            const MIN_W = 600;
+
+            // 计算时间范围
+            let minTime = Infinity, maxTime = -Infinity;
+            filtered.forEach(gap => {
+                if (gap.record_time) {
+                    const t = new Date(gap.record_time).getTime();
+                    if (t < minTime) minTime = t;
+                    if (t > maxTime) maxTime = t;
+                }
+            });
+            if (!isFinite(minTime)) { minTime = Date.now() - 86400000; maxTime = Date.now(); }
+            // 扩展边界
+            const range = Math.max(maxTime - minTime, 3600000);
+            minTime -= range * 0.05;
+            maxTime += range * 0.05;
+            const totalRange = maxTime - minTime;
+
+            const totalH = HEADER_H + patients.length * (ROW_H + ROW_PAD) + 20;
+            const totalW = Math.max(MIN_W, LABEL_W + totalRange / (totalRange / 400));
+
+            svg.setAttribute('width', totalW);
+            svg.setAttribute('height', totalH);
+            svg.setAttribute('viewBox', `0 0 ${totalW} ${totalH}`);
+
+            let html = '';
+
+            // 时间轴网格
+            const gridCount = Math.min(8, Math.floor(totalRange / 3600000));
+            for (let i = 0; i <= gridCount; i++) {
+                const x = LABEL_W + (i / gridCount) * (totalW - LABEL_W);
+                const t = new Date(minTime + (i / gridCount) * totalRange);
+                const label = `${t.getMonth()+1}/${t.getDate()} ${String(t.getHours()).padStart(2,'0')}:${String(t.getMinutes()).padStart(2,'0')}`;
+                html += `<line class="timeline-grid-line" x1="${x}" y1="${HEADER_H}" x2="${x}" y2="${totalH-10}"/>`;
+                html += `<text class="timeline-axis-label" x="${x}" y="${HEADER_H-5}" text-anchor="middle">${label}</text>`;
+            }
+
+            // 患者行
+            patients.forEach((pid, idx) => {
+                const y = HEADER_H + idx * (ROW_H + ROW_PAD) + ROW_H / 2;
+                html += `<text class="timeline-row-label" x="0" y="${y}" text-anchor="start">${pid}</text>`;
+
+                byPatient[pid].forEach(gap => {
+                    if (!gap.record_time) return;
+                    const t = new Date(gap.record_time).getTime();
+                    const x = LABEL_W + ((t - minTime) / totalRange) * (totalW - LABEL_W);
+                    const wardColor = getWardColor(gap.ward_id);
+                    const sevColor = gap.severity === 'CRITICAL' ? '#e74c3c' : gap.severity === 'WARNING' ? '#f39c12' : '#3498db';
+                    const r = gap.severity === 'CRITICAL' ? 8 : 6;
+
+                    html += `<circle class="timeline-marker" cx="${x}" cy="${y}" r="${r}" fill="${sevColor}" stroke="${wardColor}" stroke-width="2"`
+                    html += ` data-gap='${JSON.stringify(gap).replace(/'/g,"&#39;")}' onmouseover="showTip(event,this)" onmouseout="hideTip()"/>`;
+                });
+            });
+
+            // 严重程度图例
+            const legY = totalH - 5;
+            ['CRITICAL','WARNING','INFO'].forEach((sev, i) => {
+                const cx = LABEL_W + 20 + i * 80;
+                const color = sev === 'CRITICAL' ? '#e74c3c' : sev === 'WARNING' ? '#f39c12' : '#3498db';
+                html += `<circle cx="${cx}" cy="${legY}" r="5" fill="${color}"/>`;
+                html += `<text class="timeline-axis-label" x="${cx+8}" y="${legY+3}">${sev === 'CRITICAL' ? '危急' : sev === 'WARNING' ? '警告' : '提示'}</text>`;
+            });
+
+            svg.innerHTML = html;
+        }
+
+        function showTip(event, el) {
+            hideTip();
+            const gap = JSON.parse(el.dataset.gap);
+            const div = document.createElement('div');
+            div.id = 'tip';
+            div.style.cssText = 'position:fixed;z-index:999;background:#333;color:#fff;padding:8px 12px;border-radius:4px;font-size:12px;max-width:280px;pointer-events:none;';
+            div.innerHTML = `<strong>${gap.patient_id}</strong> (${gap.ward_id})<br>${gap.gap_type_display || gap.gap_type}<br>${gap.description}`;
+            document.body.appendChild(div);
+            const rect = el.getBoundingClientRect();
+            div.style.left = (rect.left + 10) + 'px';
+            div.style.top = (rect.bottom + 5) + 'px';
+        }
+
+        function hideTip() {
+            const t = document.getElementById('tip');
+            if (t) t.remove();
+        }
+
+        init();
+    </script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>护理交班语义对齐异常检测系统</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <!-- 头部导航 -->
+  <header class="header">
+    <div class="header-content">
+      <h1>护理交班语义对齐异常检测系统</h1>
+      <nav class="header-nav">
+        <a href="/" onclick="location.reload()">首页</a>
+        <a href="/api/reports" target="_blank">API</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 主容器 -->
+  <main class="container">
+    <h2 class="page-title">缺口检测分析</h2>
+
+    <!-- 统计卡片 -->
+    <div id="stats-cards" class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-value">-</div>
+        <div class="stat-label">报告总数</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">-</div>
+        <div class="stat-label">HTML 报告</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">-</div>
+        <div class="stat-label">JSON 数据</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">-</div>
+        <div class="stat-label">最新报告</div>
+      </div>
+    </div>
+
+    <!-- 分析表单 -->
+    <div class="card">
+      <h3 class="card-title">执行新分析</h3>
+      <div class="analyze-form">
+        <div class="form-group">
+          <label class="form-label" for="ward-select">选择病区</label>
+          <select id="ward-select" class="form-select">
+            <option value="ALL">所有病区</option>
+            <option value="W001">心内科 (W001)</option>
+            <option value="W002">呼吸内科 (W002)</option>
+            <option value="W003">ICU (W003)</option>
+            <option value="W004">神经内科 (W004)</option>
+            <option value="W005">骨科 (W005)</option>
+          </select>
+        </div>
+      </div>
+      <div style="display: flex; gap: 12px;">
+        <button id="analyze-btn" class="btn btn-primary">执行分析</button>
+        <button id="refresh-btn" class="btn btn-secondary">刷新列表</button>
+      </div>
+    </div>
+
+    <!-- 报告列表 -->
+    <div class="card">
+      <h3 class="card-title">报告列表</h3>
+      <div id="report-list">
+        <div class="loading">
+          <div class="spinner"></div>
+          加载中...
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- 模态框 -->
+  <div id="report-modal" class="modal-overlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modal-title" class="modal-title">报告预览</h3>
+        <button class="modal-close" onclick="closeModal()">&times;</button>
+      </div>
+      <div id="modal-content" class="modal-body"></div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeModal()">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

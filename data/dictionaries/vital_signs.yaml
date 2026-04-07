@@ -1,0 +1,457 @@
+# 生命体征标准化字典
+
+vital_signs:
+  # 体温
+  - standard: "体温"
+    aliases:
+      - "T"
+      - "t"
+      - "body temperature"
+      - "temperature"
+
+  - standard: "体温（肛）"
+    aliases:
+      - "肛温"
+      - "rectal temperature"
+
+  - standard: "体温（口）"
+    aliases:
+      - "口温"
+      - "oral temperature"
+
+  - standard: "体温（腋）"
+    aliases:
+      - "腋温"
+      - "axillary temperature"
+
+  # 脉搏/心率
+  - standard: "脉搏"
+    aliases:
+      - "P"
+      - "p"
+      - "pulse"
+      - "脉率"
+
+  - standard: "心率"
+    aliases:
+      - "HR"
+      - "hr"
+      - "heart rate"
+
+  # 呼吸
+  - standard: "呼吸"
+    aliases:
+      - "R"
+      - "r"
+      - "呼吸频率"
+      - "RR"
+      - "呼吸次数"
+      - "respiration"
+      - "呼吸率"
+
+  # 血压
+  - standard: "血压"
+    aliases:
+      - "BP"
+      - "bp"
+      - "blood pressure"
+
+  - standard: "收缩压"
+    aliases:
+      - "SBP"
+      - "sbp"
+      - "systolic pressure"
+
+  - standard: "舒张压"
+    aliases:
+      - "DBP"
+      - "dbp"
+      - "diastolic pressure"
+
+  - standard: "平均动脉压"
+    aliases:
+      - "MAP"
+      - "map"
+
+  # 血氧饱和度
+  - standard: "血氧饱和度"
+    aliases:
+      - "SpO2"
+      - "spo2"
+      - "SaO2"
+      - "saturation"
+      - "氧饱和"
+      - "指脉氧"
+      - "血氧"
+
+  # 中心静脉压
+  - standard: "中心静脉压"
+    aliases:
+      - "CVP"
+      - "cvp"
+      - "central venous pressure"
+
+  # 尿量
+  - standard: "尿量"
+    aliases:
+      - "urine output"
+      - "UOP"
+      - "uop"
+
+  - standard: "24h尿量"
+    aliases:
+      - "24小时尿量"
+      - "24h urine"
+
+  - standard: "每小时尿量"
+    aliases:
+      - "每小时入量"
+      - "尿量/h"
+
+  - standard: "入量"
+    aliases:
+      - "输入量"
+      - "输液量"
+
+  - standard: "出量"
+    aliases:
+      - "排出量"
+      - "引流量"
+
+  - standard: "出入量"
+    aliases:
+      - "出入液量"
+      - "液体平衡"
+
+  # 血糖
+  - standard: "血糖"
+    aliases:
+      - "BS"
+      - "bs"
+      - "blood sugar"
+      - "BG"
+      - "PG"
+
+  - standard: "空腹血糖"
+    aliases:
+      - "FPG"
+      - "FP"
+      - "fasting plasma glucose"
+
+  - standard: "餐后血糖"
+    aliases:
+      - "PBG"
+      - "postprandial blood glucose"
+
+  - standard: "随机血糖"
+    aliases:
+      - "RBG"
+      - "random blood glucose"
+
+  # 血脂
+  - standard: "总胆固醇"
+    aliases:
+      - "TC"
+      - "tc"
+      - "CHOL"
+      - "cholesterol"
+
+  - standard: "甘油三酯"
+    aliases:
+      - "TG"
+      - "tg"
+      - "triglyceride"
+
+  - standard: "低密度脂蛋白"
+    aliases:
+      - "LDL"
+      - "ldl"
+      - "LDL-C"
+
+  - standard: "高密度脂蛋白"
+    aliases:
+      - "HDL"
+      - "hdl"
+      - "HDL-C"
+
+  # 肝功能
+  - standard: "谷丙转氨酶"
+    aliases:
+      - "ALT"
+      - "谷丙胺"
+      - "GPT"
+
+  - standard: "谷草转氨酶"
+    aliases:
+      - "AST"
+      - "谷草胺"
+      - "GOT"
+
+  - standard: "总胆红素"
+    aliases:
+      - "TBIL"
+      - "TB"
+      - "total bilirubin"
+
+  - standard: "直接胆红素"
+    aliases:
+      - "DBIL"
+      - "DB"
+      - "direct bilirubin"
+
+  - standard: "间接胆红素"
+    aliases:
+      - "IBIL"
+      - "IB"
+      - "indirect bilirubin"
+      - "游离胆红素"
+
+  - standard: "碱性磷酸酶"
+    aliases:
+      - "ALP"
+      - "alkaline phosphatase"
+
+  - standard: "谷氨酰转肽酶"
+    aliases:
+      - "GGT"
+      - "ggt"
+      - "谷氨酰转移酶"
+      - "GGTP"
+
+  - standard: "白蛋白"
+    aliases:
+      - "ALB"
+      - "albumin"
+
+  - standard: "总蛋白"
+    aliases:
+      - "TP"
+      - "total protein"
+
+  # 肾功能
+  - standard: "肌酐"
+    aliases:
+      - "Cr"
+      - "cr"
+      - "creatinine"
+
+  - standard: "尿素氮"
+    aliases:
+      - "BUN"
+      - "bun"
+      - "urea nitrogen"
+
+  - standard: "尿酸"
+    aliases:
+      - "UA"
+      - "ua"
+      - "uric acid"
+
+  - standard: "估算肾小球滤过率"
+    aliases:
+      - "eGFR"
+      - "GFR"
+      - "肾小球滤过率"
+
+  # 电解质
+  - standard: "血钾"
+    aliases:
+      - "钾"
+      - "K"
+      - "k"
+      - "potassium"
+
+  - standard: "血钠"
+    aliases:
+      - "钠"
+      - "Na"
+      - "na"
+      - "sodium"
+
+  - standard: "血氯"
+    aliases:
+      - "氯"
+      - "Cl"
+      - "cl"
+      - "chloride"
+
+  - standard: "血钙"
+    aliases:
+      - "钙"
+      - "Ca"
+      - "ca"
+      - "calcium"
+
+  - standard: "血镁"
+    aliases:
+      - "镁"
+      - "Mg"
+      - "mg"
+      - "magnesium"
+
+  - standard: "血磷"
+    aliases:
+      - "磷"
+      - "P"
+      - "phosphate"
+
+  # 凝血功能
+  - standard: "凝血酶原时间"
+    aliases:
+      - "PT"
+      - "pt"
+      - "prothrombin time"
+
+  - standard: "活化部分凝血活酶时间"
+    aliases:
+      - "APTT"
+      - "aPTT"
+      - "aptt"
+      - "partial thromboplastin time"
+
+  - standard: "凝血酶时间"
+    aliases:
+      - "TT"
+      - "tt"
+      - "thrombin time"
+
+  - standard: "纤维蛋白原"
+    aliases:
+      - "FIB"
+      - "fib"
+      - "fibrinogen"
+      - "Fg"
+
+  - standard: "D-二聚体"
+    aliases:
+      - "D-D"
+      - "DD"
+      - "D-Dimer"
+      - "D二聚体"
+
+  - standard: "国际标准化比值"
+    aliases:
+      - "INR"
+      - "inr"
+      - "international normalized ratio"
+
+  # 血常规
+  - standard: "白细胞计数"
+    aliases:
+      - "WBC"
+      - "wbc"
+      - "白细胞"
+      - " leukocyte"
+
+  - standard: "红细胞计数"
+    aliases:
+      - "RBC"
+      - "rbc"
+      - "红细胞"
+      - "erythrocyte"
+
+  - standard: "血红蛋白"
+    aliases:
+      - "HGB"
+      - "hgb"
+      - "HB"
+      - "hb"
+      - "hemoglobin"
+
+  - standard: "红细胞压积"
+    aliases:
+      - "HCT"
+      - "hct"
+      - "Hematocrit"
+      - "红细胞比容"
+
+  - standard: "血小板计数"
+    aliases:
+      - "PLT"
+      - "plt"
+      - "血小板"
+      - "thrombocyte"
+
+  - standard: "中性粒细胞"
+    aliases:
+      - "NEUT"
+      - "neut"
+      - "NEU"
+      - "neutrophil"
+
+  - standard: "淋巴细胞"
+    aliases:
+      - "LYMPH"
+      - "lymph"
+      - "LYM"
+      - "lymphocyte"
+
+  - standard: "单核细胞"
+    aliases:
+      - "MONO"
+      - "mono"
+      - "monocyte"
+
+  - standard: "嗜酸性粒细胞"
+    aliases:
+      - "EO"
+      - "eo"
+      - "eosinophil"
+
+  - standard: "嗜碱性粒细胞"
+    aliases:
+      - "BASO"
+      - "baso"
+      - "basophil"
+
+  # 炎症指标
+  - standard: "C反应蛋白"
+    aliases:
+      - "CRP"
+      - "crp"
+      - "C-reactive protein"
+
+  - standard: "降钙素原"
+    aliases:
+      - "PCT"
+      - "pct"
+      - "procalcitonin"
+
+  - standard: "血沉"
+    aliases:
+      - "ESR"
+      - "esr"
+      - "erythrocyte sedimentation rate"
+
+  - standard: "白介素6"
+    aliases:
+      - "IL-6"
+      - "IL6"
+      - "interleukin-6"
+
+  # 体重/身高
+  - standard: "体重"
+    aliases:
+      - "BW"
+      - "bw"
+      - "weight"
+      - "WT"
+
+  - standard: "身高"
+    aliases:
+      - "BH"
+      - "bh"
+      - "height"
+      - "HT"
+
+  - standard: "体质指数"
+    aliases:
+      - "BMI"
+      - "bmi"
+      - "body mass index"
+
+  - standard: "体表面积"
+    aliases:
+      - "BSA"
+      - "bsa"
+      - "body surface area"

@@ -1,0 +1,32 @@
+{
+  "name": "nursing-handoff-aligner",
+  "version": "1.0.0",
+  "description": "护理交班语义对齐异常检测系统",
+  "type": "module",
+  "main": "bin/cli.js",
+  "bin": {
+    "nursing-handoff-aligner": "./bin/cli.js"
+  },
+  "scripts": {
+    "cli": "node bin/cli.js",
+    "cli:py": "python -m src.cli",
+    "analyze": "python -m src.cli analyze",
+    "export": "python -m src.cli export",
+    "serve": "python -m src.cli serve",
+    "web": "node server.js",
+    "build": "echo 'No build step required for JS'",
+    "test": "echo 'No tests specified'"
+  },
+  "keywords": [
+    "nursing",
+    "healthcare",
+    "semantic-alignment",
+    "medical"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "commander": "^12.1.0",
+    "inquirer": "^9.2.20"
+  }
+}

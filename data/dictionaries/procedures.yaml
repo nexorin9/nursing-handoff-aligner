@@ -1,0 +1,880 @@
+# 检查/处置项标准化字典
+
+procedures:
+  # 检验项目
+  - standard: "血液常规检验"
+    aliases:
+      - "血常规"
+      - "CBC"
+      - "complete blood count"
+
+  - standard: "尿液常规检验"
+    aliases:
+      - "尿常规"
+      - "urinalysis"
+      - "UA"
+
+  - standard: "粪便常规检验"
+    aliases:
+      - "粪常规"
+      - "便常规"
+      - "粪便常规"
+
+  - standard: "凝血功能检验"
+    aliases:
+      - "凝血常规"
+      - "凝血四项"
+      - "凝血五项"
+      - "凝血功能"
+
+  - standard: "生物化学全套检验"
+    aliases:
+      - "生化全套"
+      - "生化"
+      - "chemistry"
+
+  - standard: "肝功能检验"
+    aliases:
+      - "肝功能"
+      - "LFT"
+      - "liver function"
+
+  - standard: "肾功能检验"
+    aliases:
+      - "肾功能"
+      - "RFT"
+      - "renal function"
+
+  - standard: "血脂检验"
+    aliases:
+      - "血脂全套"
+      - "血脂"
+      - "lipid profile"
+
+  - standard: "电解质检验"
+    aliases:
+      - "电解质"
+      - "electrolytes"
+
+  - standard: "心肌损伤标志物检验"
+    aliases:
+      - "心肌标志物"
+      - "心梗三项"
+      - "cTnI"
+      - "cTnT"
+      - "肌钙蛋白"
+      - "肌红蛋白"
+      - "CK-MB"
+
+  - standard: "脑钠肽检验"
+    aliases:
+      - "BNP"
+      - "NT-proBNP"
+      - "N端脑钠肽前体"
+      - "脑钠肽前体"
+
+  - standard: "甲状腺功能检验"
+    aliases:
+      - "甲功"
+      - "甲功三项"
+      - "甲功五项"
+      - "TFT"
+      - "thyroid function"
+
+  - standard: "游离三碘甲腺原氨酸检验"
+    aliases:
+      - "FT3"
+      - "fT3"
+
+  - standard: "游离甲状腺素检验"
+    aliases:
+      - "FT4"
+      - "fT4"
+
+  - standard: "促甲状腺激素检验"
+    aliases:
+      - "TSH"
+      - "thyroid stimulating hormone"
+
+  - standard: "三碘甲腺原氨酸检验"
+    aliases:
+      - "T3"
+      - "triiodothyronine"
+
+  - standard: "甲状腺素检验"
+    aliases:
+      - "T4"
+      - "thyroxine"
+
+  - standard: "性激素六项检验"
+    aliases:
+      - "性激素六项"
+      - "性激素"
+      - "E2"
+      - "LH"
+      - "FSH"
+      - "PRL"
+
+  - standard: "孕酮检验"
+    aliases:
+      - "P"
+      - "progesterone"
+
+  - standard: "睾酮检验"
+    aliases:
+      - "T"
+      - "testosterone"
+
+  - standard: "胰岛素释放试验"
+    aliases:
+      - "胰岛素释放"
+      - "胰岛素试验"
+
+  - standard: "C肽检验"
+    aliases:
+      - "C肽"
+      - "C-peptide"
+
+  - standard: "糖化血红蛋白检验"
+    aliases:
+      - "糖化血红蛋白"
+      - "HbA1c"
+      - "GHb"
+
+  - standard: "尿微量白蛋白检验"
+    aliases:
+      - "尿微量白蛋白"
+      - "mALB"
+      - "MA"
+
+  - standard: "24小时尿蛋白定量"
+    aliases:
+      - "尿蛋白定量"
+      - "24h尿蛋白"
+
+  - standard: "尿液细菌培养"
+    aliases:
+      - "尿培养"
+
+  - standard: "血液细菌培养"
+    aliases:
+      - "血培养"
+
+  - standard: "痰液细菌培养"
+    aliases:
+      - "痰培养"
+
+  - standard: "药物敏感性试验"
+    aliases:
+      - "药敏试验"
+      - "药敏"
+
+  - standard: "乙型肝炎病毒检验"
+    aliases:
+      - "乙肝"
+      - "HBV"
+      - "HBsAg"
+
+  - standard: "丙型肝炎病毒检验"
+    aliases:
+      - "丙肝"
+      - "HCV"
+
+  - standard: "人类免疫缺陷病毒检验"
+    aliases:
+      - "HIV"
+      - "艾滋病"
+      - "AIDS"
+
+  - standard: "梅毒血清学检验"
+    aliases:
+      - "梅毒"
+      - "TPPA"
+      - "RPR"
+
+  - standard: "新冠病毒核酸检测"
+    aliases:
+      - "新冠"
+      - "COVID"
+      - "SARS-CoV-2"
+      - "核酸检测"
+
+  # 影像检查
+  - standard: "X线检查"
+    aliases:
+      - "X线"
+      - "X-ray"
+      - "X光"
+
+  - standard: "胸部X线检查"
+    aliases:
+      - "胸片"
+      - "胸部X光"
+
+  - standard: "腹部X线检查"
+    aliases:
+      - "腹部平片"
+      - "腹部X光"
+
+  - standard: "计算机断层扫描"
+    aliases:
+      - "CT"
+      - "ct"
+
+  - standard: "CT平扫检查"
+    aliases:
+      - "CT平扫"
+
+  - standard: "CT增强检查"
+    aliases:
+      - "CT增强"
+
+  - standard: "胸部CT检查"
+    aliases:
+      - "胸部CT"
+      - "肺部CT"
+
+  - standard: "腹部CT检查"
+    aliases:
+      - "腹部CT"
+
+  - standard: "头颅CT检查"
+    aliases:
+      - "头颅CT"
+      - "脑CT"
+
+  - standard: "冠状动脉CT血管成像"
+    aliases:
+      - "冠脉CTA"
+      - "冠状动脉CTA"
+
+  - standard: "CT血管成像"
+    aliases:
+      - "CTA"
+
+  - standard: "CT静脉成像"
+    aliases:
+      - "CTV"
+
+  - standard: "磁共振成像"
+    aliases:
+      - "MRI"
+      - "核磁共振"
+
+  - standard: "MRI平扫检查"
+    aliases:
+      - "MRI平扫"
+
+  - standard: "MRI增强检查"
+    aliases:
+      - "MRI增强"
+
+  - standard: "头颅磁共振检查"
+    aliases:
+      - "头颅MRI"
+      - "脑MRI"
+
+  - standard: "磁共振动脉成像"
+    aliases:
+      - "MRA"
+
+  - standard: "磁共振静脉成像"
+    aliases:
+      - "MRV"
+
+  - standard: "B型超声检查"
+    aliases:
+      - "B超"
+
+  - standard: "彩色多普勒超声检查"
+    aliases:
+      - "彩超"
+      - "彩色B超"
+
+  - standard: "腹部B超检查"
+    aliases:
+      - "腹部B超"
+      - "肝胆脾B超"
+
+  - standard: "泌尿系超声检查"
+    aliases:
+      - "泌尿系B超"
+      - "肾脏B超"
+
+  - standard: "心脏超声检查"
+    aliases:
+      - "心脏彩超"
+      - "心脏B超"
+      - "UCG"
+
+  - standard: "颈部血管彩色多普勒检查"
+    aliases:
+      - "颈部血管彩超"
+      - "颈动脉彩超"
+
+  - standard: "乳腺超声检查"
+    aliases:
+      - "乳腺B超"
+
+  - standard: "甲状腺超声检查"
+    aliases:
+      - "甲状腺B超"
+
+  - standard: "数字减影血管造影"
+    aliases:
+      - "DSA"
+
+  - standard: "X线造影检查"
+    aliases:
+      - "造影"
+
+  - standard: "上消化道X线造影"
+    aliases:
+      - "钡餐"
+      - "胃肠道造影"
+
+  # 心电/功能检查
+  - standard: "常规十二导联心电图"
+    aliases:
+      - "心电图"
+      - "ECG"
+      - "心电"
+
+  - standard: "24小时动态心电图"
+    aliases:
+      - "动态心电图"
+      - "Holter"
+      - "Holter监测"
+
+  - standard: "运动负荷心电图"
+    aliases:
+      - "运动平板"
+      - "心电图运动负荷"
+
+  - standard: "脑电图检查"
+    aliases:
+      - "脑电图"
+      - "EEG"
+
+  - standard: "肌电图检查"
+    aliases:
+      - "肌电图"
+      - "EMG"
+
+  - standard: "神经传导速度测定"
+    aliases:
+      - "神经传导速度"
+      - "NCV"
+
+  - standard: "肺功能检查"
+    aliases:
+      - "肺功能"
+      - "PFT"
+      - "spirometry"
+
+  - standard: "呼出气一氧化氮检测"
+    aliases:
+      - "FeNO"
+      - "一氧化氮测定"
+
+  - standard: "多导睡眠监测"
+    aliases:
+      - "睡眠监测"
+      - "PSG"
+
+  # 处置/护理操作
+  - standard: "氧气吸入"
+    aliases:
+      - "吸氧"
+      - "氧气吸入"
+      - "氧疗"
+
+  - standard: "鼻导管吸氧"
+    aliases:
+      - "鼻导管吸氧"
+      - "鼻塞吸氧"
+
+  - standard: "面罩吸氧"
+    aliases:
+      - "面罩给氧"
+
+  - standard: "经鼻高流量氧疗"
+    aliases:
+      - "高流量吸氧"
+      - "HFNC"
+
+  - standard: "无创呼吸机辅助通气"
+    aliases:
+      - "无创机械通气"
+      - "NIV"
+      - "CPAP"
+
+  - standard: "有创机械通气"
+    aliases:
+      - "有创通气"
+      - "呼吸机"
+
+  - standard: "气管插管术"
+    aliases:
+      - "气管插管"
+      - "插管"
+
+  - standard: "气管切开术"
+    aliases:
+      - "气管切开"
+      - "切开气管"
+
+  - standard: "吸痰术"
+    aliases:
+      - "吸痰"
+      - "呼吸道吸引"
+
+  - standard: "雾化吸入治疗"
+    aliases:
+      - "雾化"
+      - "雾化吸入"
+      - "雾化治疗"
+
+  - standard: "翻身叩背排痰"
+    aliases:
+      - "叩背"
+      - "翻身扣背"
+      - "排痰"
+
+  - standard: "翻身护理"
+    aliases:
+      - "翻身"
+
+  - standard: "压疮预防护理"
+    aliases:
+      - "压疮护理"
+      - "压疮预防"
+
+  - standard: "口腔护理"
+    aliases:
+      - "口腔清洁"
+      - "口护"
+
+  - standard: "导尿术"
+    aliases:
+      - "导尿"
+      - "留置导尿"
+
+  - standard: "留置导尿术"
+    aliases:
+      - "留置导尿"
+
+  - standard: "膀胱冲洗术"
+    aliases:
+      - "膀胱冲洗"
+
+  - standard: "灌肠术"
+    aliases:
+      - "灌肠"
+      - "保留灌肠"
+
+  - standard: "胃肠减压术"
+    aliases:
+      - "胃肠减压"
+
+  - standard: "鼻饲管置入术"
+    aliases:
+      - "鼻饲"
+      - "胃管置入"
+      - "留置胃管"
+
+  - standard: "洗胃术"
+    aliases:
+      - "洗胃"
+
+  - standard: "腹腔穿刺术"
+    aliases:
+      - "腹穿"
+      - "腹腔穿刺"
+
+  - standard: "胸腔穿刺术"
+    aliases:
+      - "胸穿"
+      - "胸腔穿刺"
+
+  - standard: "腰椎穿刺术"
+    aliases:
+      - "腰穿"
+      - "腰椎穿刺"
+
+  - standard: "骨髓穿刺术"
+    aliases:
+      - "骨穿"
+      - "骨髓穿刺"
+
+  - standard: "深静脉穿刺置管术"
+    aliases:
+      - "深静脉穿刺"
+      - "深静脉置管"
+
+  - standard: "中心静脉导管置入"
+    aliases:
+      - "CVC"
+      - "中心静脉置管"
+
+  - standard: "经外周静脉穿刺中心静脉置管"
+    aliases:
+      - "PICC"
+      - "PICC置管"
+
+  - standard: "股静脉穿刺置管术"
+    aliases:
+      - "股静脉穿刺"
+
+  - standard: "锁骨下静脉穿刺置管术"
+    aliases:
+      - "锁骨下静脉穿刺"
+
+  - standard: "静脉切开术"
+    aliases:
+      - "静脉切开"
+
+  - standard: "伤口换药"
+    aliases:
+      - "换药"
+      - "外科换药"
+
+  - standard: "伤口拆线"
+    aliases:
+      - "拆线"
+
+  - standard: "清创缝合术"
+    aliases:
+      - "清创"
+      - "清创术"
+
+  - standard: "切开引流术"
+    aliases:
+      - "切开引流"
+      - "引流"
+
+  - standard: "物理因子治疗"
+    aliases:
+      - "理疗"
+      - "物理治疗"
+
+  - standard: "冰敷疗法"
+    aliases:
+      - "冰敷"
+      - "冷敷"
+
+  - standard: "热敷疗法"
+    aliases:
+      - "热敷"
+
+  - standard: "冰袋物理降温"
+    aliases:
+      - "冰袋"
+      - "头部冰敷"
+
+  - standard: "温水擦浴降温"
+    aliases:
+      - "温水擦浴"
+
+  - standard: "酒精擦浴降温"
+    aliases:
+      - "酒精擦浴"
+
+  - standard: "连续性肾脏替代治疗"
+    aliases:
+      - "CRRT"
+      - "持续肾脏替代"
+
+  - standard: "血液透析治疗"
+    aliases:
+      - "血液透析"
+      - "HD"
+
+  - standard: "血液滤过治疗"
+    aliases:
+      - "血液滤过"
+      - "HF"
+
+  - standard: "血液灌流治疗"
+    aliases:
+      - "血液灌流"
+      - "HP"
+
+  - standard: "血浆置换治疗"
+    aliases:
+      - "血浆置换"
+      - "PE"
+
+  - standard: "腹膜透析治疗"
+    aliases:
+      - "腹膜透析"
+      - "PD"
+
+  - standard: "输血治疗"
+    aliases:
+      - "输血"
+
+  - standard: "成分输血"
+    aliases:
+      - "红细胞悬液输注"
+      - "血小板输注"
+      - "血浆输注"
+
+  - standard: "红细胞悬液输注"
+    aliases:
+      - "红细胞"
+      - "输红细胞"
+
+  - standard: "血小板输注"
+    aliases:
+      - "血小板"
+      - "输血小板"
+
+  - standard: "新鲜冰冻血浆输注"
+    aliases:
+      - "血浆"
+      - "FFP"
+
+  - standard: "人血白蛋白输注"
+    aliases:
+      - "白蛋白输注"
+
+  - standard: "静脉注射用人免疫球蛋白输注"
+    aliases:
+      - "免疫球蛋白输注"
+      - "丙球输注"
+
+  - standard: "静脉输液治疗"
+    aliases:
+      - "输液"
+      - "静脉输液"
+
+  - standard: "微量注射泵入"
+    aliases:
+      - "微量泵"
+      - "输液泵"
+      - "注射泵"
+
+  - standard: "胰岛素泵持续皮下注射"
+    aliases:
+      - "胰岛素泵"
+
+  # 手术
+  - standard: "阑尾切除术"
+    aliases:
+      - "阑尾手术"
+      - "阑尾炎手术"
+
+  - standard: "腹腔镜胆囊切除术"
+    aliases:
+      - "胆囊切除术"
+      - "胆囊手术"
+      - "LC"
+
+  - standard: "疝修补术"
+    aliases:
+      - "疝气手术"
+      - "疝修补"
+
+  - standard: "结肠切除术"
+    aliases:
+      - "结肠手术"
+
+  - standard: "直肠切除术"
+    aliases:
+      - "直肠手术"
+
+  - standard: "胃切除术"
+    aliases:
+      - "胃癌手术"
+      - "胃部分切除"
+
+  - standard: "甲状腺切除术"
+    aliases:
+      - "甲状腺手术"
+      - "甲状腺切除"
+
+  - standard: "乳腺切除术"
+    aliases:
+      - "乳腺手术"
+      - "乳房切除"
+
+  - standard: "肺叶切除术"
+    aliases:
+      - "肺癌手术"
+      - "肺切除"
+      - "肺手术"
+
+  - standard: "剖腹探查术"
+    aliases:
+      - "剖腹探查"
+      - "开腹探查"
+
+  - standard: "开腹手术"
+    aliases:
+      - "开腹"
+      - "剖腹手术"
+
+  - standard: "腹腔镜手术"
+    aliases:
+      - "腹腔镜"
+      - "微创手术"
+      - "腔镜手术"
+
+  - standard: "人工关节置换术"
+    aliases:
+      - "关节置换"
+      - "关节手术"
+
+  - standard: "人工髋关节置换术"
+    aliases:
+      - "髋关节置换"
+      - "髋关节手术"
+
+  - standard: "人工膝关节置换术"
+    aliases:
+      - "膝关节置换"
+      - "膝关节手术"
+
+  - standard: "骨折内固定术"
+    aliases:
+      - "骨折手术"
+      - "内固定"
+      - "切开复位内固定"
+
+  - standard: "骨折外固定术"
+    aliases:
+      - "外固定"
+
+  - standard: "皮肤移植术"
+    aliases:
+      - "植皮"
+      - "植皮术"
+
+  - standard: "截肢术"
+    aliases:
+      - "截肢"
+
+  - standard: "放射治疗"
+    aliases:
+      - "放疗"
+      - " radiotherapy"
+
+  - standard: "化学药物治疗"
+    aliases:
+      - "化疗"
+      - "chemotherapy"
+
+  - standard: "分子靶向治疗"
+    aliases:
+      - "靶向治疗"
+      - "靶向"
+
+  - standard: "肿瘤免疫治疗"
+    aliases:
+      - "免疫治疗"
+      - "免疫疗法"
+
+  - standard: "介入治疗"
+    aliases:
+      - "介入"
+      - "interventional"
+
+  - standard: "射频消融术"
+    aliases:
+      - "射频消融"
+      - "RFA"
+
+  - standard: "微波消融术"
+    aliases:
+      - "微波消融"
+
+  - standard: "冷冻消融术"
+    aliases:
+      - "冷冻消融"
+
+  - standard: "支架植入术"
+    aliases:
+      - "支架"
+      - "支架置入"
+
+  - standard: "冠状动脉支架植入术"
+    aliases:
+      - "冠脉支架"
+      - "PCI"
+      - "冠状动脉支架"
+
+  - standard: "心脏起搏器植入术"
+    aliases:
+      - "起搏器"
+      - "起搏器植入"
+
+  - standard: "植入式心律转复除颤器"
+    aliases:
+      - "ICD"
+      - "除颤器"
+
+  - standard: "心脏再同步化治疗"
+    aliases:
+      - "CRT"
+
+  # 给药途径
+  - standard: "口服给药"
+    aliases:
+      - "口服"
+      - "po"
+      - "PO"
+
+  - standard: "静脉给药"
+    aliases:
+      - "静脉"
+      - "iv"
+      - "IV"
+
+  - standard: "肌肉注射"
+    aliases:
+      - "肌内注射"
+      - "肌注"
+      - "im"
+      - "IM"
+
+  - standard: "皮下注射给药"
+    aliases:
+      - "皮下注射"
+      - "ih"
+      - "IH"
+
+  - standard: "皮内注射给药"
+    aliases:
+      - "皮内注射"
+      - "id"
+      - "ID"
+
+  - standard: "吸入给药"
+    aliases:
+      - "吸入"
+      - "inh"
+      - "INH"
+
+  - standard: "局部给药"
+    aliases:
+      - "局部"
+      - "外用"
+      - "topical"
+      - "TOP"
+
+  - standard: "直肠给药"
+    aliases:
+      - "直肠"
+      - "pr"
+      - "PR"
+
+  - standard: "舌下含服给药"
+    aliases:
+      - "舌下"
+      - "sl"
+      - "SL"
+
+  - standard: "注射泵入"
+    aliases:
+      - "泵入"

@@ -1,0 +1,40 @@
+# 护理交班语义对齐异常检测系统 - 配置示例
+# 配置文件路径（支持相对路径和绝对路径）
+config_file: config.yaml
+rules_file: config/gap_rules.yaml
+
+# 数据文件路径
+data:
+  nursing_records: data/sample/nursing_records.csv
+  physician_orders: data/sample/physician_orders.csv
+  patients: data/sample/patients.csv
+  wards: data/sample/wards.yaml
+
+# 字典文件路径
+dictionaries:
+  medications: data/dictionaries/medications.yaml
+  vital_signs: data/dictionaries/vital_signs.yaml
+  procedures: data/dictionaries/procedures.yaml
+
+# 输出配置
+output:
+  report_dir: data/output
+  report_format: html
+  log_dir: logs
+  log_level: INFO
+
+# LLM API 配置（可选）
+# 注意：环境变量优先级高于配置文件
+llm:
+  enabled: false
+  api_type: openai
+  api_key: ""
+  api_base: ""
+  model: gpt-4
+  temperature: 0.7
+  max_tokens: 2000
+
+# 环境变量示例（优先级高于配置文件）：
+# NHANDOFF_DATA_NURSING_RECORDS=/path/to/nursing_records.csv
+# NHANDOFF_LLM_ENABLED=true
+# NHANDOFF_LLM_API_KEY=sk-...

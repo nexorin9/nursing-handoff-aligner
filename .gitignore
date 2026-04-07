@@ -1,0 +1,42 @@
+# Environment
+.env
+.venv
+venv/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Node.js
+node_modules/
+.npm
+.yarn
+*.log
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Project specific
+data/output/
+data/*/output/
+logs/
+*.tmp
+*.temp
+score.json
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo

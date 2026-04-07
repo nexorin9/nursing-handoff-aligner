@@ -1,0 +1,72 @@
+# 分析配置示例
+# 护理交班语义对齐异常检测系统
+
+# 数据路径配置
+data:
+  nursing_records: data/sample/nursing_records.csv
+  physician_orders: data/sample/physician_orders.csv
+  patients: data/sample/patients.csv
+  wards: data/sample/wards.yaml
+
+# 输出配置
+output:
+  format: json
+  path: data/output/
+  html_template: templates/report_template.html
+
+# 缺口检测规则
+gap_detection:
+  # 检测开关（true/false）
+  enable_time_chain: true
+  enable_semantic_chain: true
+  enable_quantity_chain: true
+  enable_transfer_gap: true
+
+  # 时间链断裂检测配置
+  time_gap_threshold_minutes: 120
+
+  # 语义链断裂检测配置
+  semantic_chain:
+    include_order_no_nursing: true
+    high_risk_weight: 2.0
+
+  # 数量链异常检测配置
+  quantity_thresholds:
+    blood_glucose:
+      high: 11.1
+      low: 3.9
+      significant_change: 2.0
+      no_effect_window_hours: 4
+    blood_pressure:
+      systolic_high: 140
+      diastolic_high: 90
+      systolic_low: 90
+      diastolic_low: 60
+      significant_change: 10
+      no_effect_window_hours: 6
+
+# 报告配置
+report:
+  include_summary: true
+  include_timeline: true
+  include_patients: true
+  severity_filter:
+    - INFO
+    - WARNING
+    - CRITICAL
+
+# 高危药品列表
+high_risk_medications:
+  - 胰岛素
+  - 硝苯地平
+  - 多巴胺
+  - 去甲肾上腺素
+  - 肾上腺素
+  - 胺碘酮
+  - 西地兰
+  - 吗啡
+  - 杜冷丁
+  - 肝素
+  - 抗凝药
+  - 溶栓药
+  - 降糖药
